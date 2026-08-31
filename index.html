@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Ripudaman Singh | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0b0b0e;
+            color: #e8e8ec;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ----- HEADER / NAV ----- */
+        header {
+            padding: 28px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #c0b7ff, #7e6bff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        .nav-links a {
+            color: #b0b0b8;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+
+        .cta-nav {
+            background: #7e6bff;
+            color: #fff !important;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .cta-nav:hover {
+            background: #9a8aff;
+            transform: scale(1.03);
+        }
+
+        /* ----- HERO ----- */
+        .hero {
+            padding: 80px 0 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero-badge {
+            background: rgba(126, 107, 255, 0.15);
+            color: #b8abff;
+            padding: 6px 20px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            margin-bottom: 28px;
+            border: 1px solid rgba(126, 107, 255, 0.2);
+        }
+
+        .hero h1 {
+            font-size: 58px;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            line-height: 1.1;
+            max-width: 800px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, #c0b7ff, #7e6bff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero .tagline {
+            font-size: 22px;
+            font-weight: 300;
+            color: #b0b0b8;
+            margin-top: 18px;
+            font-style: italic;
+        }
+
+        .hero p {
+            max-width: 640px;
+            color: #9a9aa2;
+            font-size: 17px;
+            margin-top: 20px;
+        }
+
+        .hero-cta {
+            margin-top: 36px;
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: #7e6bff;
+            color: #fff;
+            padding: 14px 44px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 16px;
+            text-decoration: none;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: #9a8aff;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(126, 107, 255, 0.35);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #e8e8ec;
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 16px;
+            text-decoration: none;
+            border: 1px solid #3a3a44;
+            transition: 0.3s;
+        }
+
+        .btn-outline:hover {
+            border-color: #7e6bff;
+            color: #fff;
+        }
+
+        /* ----- SECTION TITLES ----- */
+        section {
+            padding: 80px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .section-label {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #7e6bff;
+            font-weight: 600;
+        }
+
+        .section-title {
+            font-size: 38px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-top: 8px;
+        }
+
+        /* ----- SERVICES ----- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .service-card {
+            background: #131316;
+            padding: 28px 20px;
+            border-radius: 16px;
+            border: 1px solid #22222a;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            border-color: #7e6bff;
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .service-card .icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .service-card h4 {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        /* ----- PROJECTS ----- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .project-card {
+            background: #131316;
+            border-radius: 18px;
+            padding: 32px 28px;
+            border: 1px solid #22222a;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            border-color: #7e6bff;
+            transform: translateY(-6px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .project-card .category {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #7e6bff;
+            font-weight: 600;
+        }
+
+        .project-card h3 {
+            font-size: 22px;
+            margin: 10px 0 8px;
+        }
+
+        .project-card p {
+            color: #9a9aa2;
+            font-size: 15px;
+        }
+
+        /* ----- ABOUT ----- */
+        .about-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 820px;
+            margin-top: 30px;
+        }
+
+        .about-wrap p {
+            font-size: 17px;
+            color: #b8b8c0;
+        }
+
+        .about-wrap strong {
+            color: #e8e8ec;
+        }
+
+        .exp-badge {
+            display: inline-block;
+            background: rgba(126, 107, 255, 0.1);
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 14px;
+            color: #b8abff;
+            border: 1px solid rgba(126, 107, 255, 0.15);
+        }
+
+        /* ----- CONTACT / CTA ----- */
+        .contact-section {
+            text-align: center;
+            background: #0f0f13;
+            border-radius: 24px;
+            padding: 60px 40px;
+            border: 1px solid #1f1f28;
+            margin-top: 20px;
+        }
+
+        .contact-section h2 {
+            font-size: 40px;
+            font-weight: 700;
+        }
+
+        .contact-section .phone {
+            font-size: 28px;
+            font-weight: 600;
+            color: #c0b7ff;
+            margin: 16px 0 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .contact-section .phone a {
+            color: #c0b7ff;
+            text-decoration: none;
+        }
+
+        .contact-section .phone a:hover {
+            color: #fff;
+        }
+
+        .contact-section .sub {
+            color: #9a9aa2;
+            font-size: 15px;
+        }
+
+        /* ----- FOOTER ----- */
+        footer {
+            padding: 40px 0 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            text-align: center;
+            color: #6a6a72;
+            font-size: 14px;
+        }
+
+        footer span {
+            color: #7e6bff;
+        }
+
+        /* ----- RESPONSIVE ----- */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero .tagline {
+                font-size: 18px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .nav-links {
+                gap: 18px;
+                font-size: 14px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .contact-section {
+                padding: 40px 20px;
+            }
+
+            .contact-section h2 {
+                font-size: 30px;
+            }
+
+            .contact-section .phone {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Ripudaman Singh</div>
+                <ul class="nav-links">
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact" class="cta-nav">Let's Talk</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero container">
+        <div class="hero-badge">✦ MCA Graduate · 8 Months Experience</div>
+        <h1>Designing <span>digital experiences</span> that matter.</h1>
+        <p class="tagline">— Ripudaman Singh</p>
+        <p>
+            Web Designer &amp; Application Developer with a passion for crafting
+            elegant, user-first digital products. I bring full intent and
+            dedication to every project I touch.
+        </p>
+        <div class="hero-cta">
+            <a href="#contact" class="btn-primary">Let's Talk</a>
+            <a href="#projects" class="btn-outline">View My Work</a>
+        </div>
+    </section>
+
+    <!-- ===== SERVICES ===== -->
+    <section id="services">
+        <div class="container">
+            <div class="section-label">What I Do</div>
+            <h2 class="section-title">Services</h2>
+            <div class="services-grid">
+                <div class="service-card"><div class="icon">📱</div><h4>Application Designing</h4></div>
+                <div class="service-card"><div class="icon">🌐</div><h4>Web Designing</h4></div>
+                <div class="service-card"><div class="icon">🎨</div><h4>Portfolio Designing</h4></div>
+                <div class="service-card"><div class="icon">📄</div><h4>Resume Building</h4></div>
+                <div class="service-card"><div class="icon">🔗</div><h4>LinkedIn Optimization</h4></div>
+                <div class="service-card"><div class="icon">🧭</div><h4>Career Guidance</h4></div>
+                <div class="service-card"><div class="icon">🎤</div><h4>Interview Coaching</h4></div>
+                <div class="service-card"><div class="icon">💬</div><h4>Communication Skills</h4></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PROJECTS ===== -->
+    <section id="projects">
+        <div class="container">
+            <div class="section-label">Portfolio</div>
+            <h2 class="section-title">Featured Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="category">Application</div>
+                    <h3>Gym Management System</h3>
+                    <p>Complete member tracking, billing, and class scheduling platform built with a modern UI.</p>
+                </div>
+                <div class="project-card">
+                    <div class="category">Web Design</div>
+                    <h3>Varanasi Tour Webpage</h3>
+                    <p>Immersive travel destination page capturing the cultural and spiritual essence of Varanasi.</p>
+                </div>
+                <div class="project-card">
+                    <div class="category">Branding</div>
+                    <h3>Portfolio Design</h3>
+                    <p>Clean, modern portfolio layouts tailored to highlight creative work and personal brand.</p>
+                </div>
+                <div class="project-card">
+                    <div class="category">Resume &amp; LinkedIn</div>
+                    <h3>ATS Resume Building</h3>
+                    <p>Multiple ATS-optimized resumes + LinkedIn profile makeovers that get noticed by recruiters.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about">
+        <div class="container">
+            <div class="section-label">About Me</div>
+            <h2 class="section-title">Who I Am</h2>
+            <div class="about-wrap">
+                <p>
+                    I'm <strong>Ripudaman Singh</strong> — an MCA graduate with
+                    <strong>8 months of hands-on experience</strong> in web design
+                    and application development.
+                </p>
+                <p>
+                    My passion drives me to give 100% to every task. I don't just
+                    complete projects — I pour my full intent into them, ensuring
+                    every pixel, every interaction, and every user flow is crafted
+                    with purpose.
+                </p>
+                <p>
+                    Beyond design, I help professionals build their personal brand
+                    through resume optimization, LinkedIn strategy, and interview
+                    coaching — because your story deserves to be told right.
+                </p>
+                <div>
+                    <span class="exp-badge">🎯 8+ Months Experience</span>
+                    <span class="exp-badge" style="margin-left:10px;">💼 MCA Graduate</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT / CTA ===== -->
+    <section id="contact">
+        <div class="container">
+            <div class="contact-section">
+                <h2>Let's build something <span style="color:#7e6bff;">remarkable</span>.</h2>
+                <p style="color:#b0b0b8; margin-top:6px;">Have a project in mind? Let's talk.</p>
+                <div class="phone">
+                    <a href="tel:9454931109">📞 9454931109</a>
+                </div>
+                <p class="sub">Reach out anytime — I'd love to hear from you.</p>
+                <div style="margin-top:28px;">
+                    <a href="tel:9454931109" class="btn-primary">Call Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            &copy; 2026 <span>Ripudaman Singh</span> — Designed with passion &amp; purpose.
+        </div>
+    </footer>
+
+</body>
+</html>
